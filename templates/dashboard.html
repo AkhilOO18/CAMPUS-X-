@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow dark-eyebrow">CAMPUS OVERVIEW</div>
+        <h1>Good day, {{ session.get('name', 'User').split(' ')[0] }} <span class="wave">✦</span></h1>
+        <p class="muted">Here's what's happening across your campus today.</p>
+    </div>
+    <div class="date-chip"><span>◷</span> Live campus overview</div>
+</div>
+
+{% if session.get('role') == 'admin' %}
+<div class="stat-grid">
+    <div class="stat-card"><div class="stat-top"><span>Total classrooms</span><span class="stat-icon purple">▤</span></div><strong>{{ stats.classrooms }}</strong><small>Registered spaces</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Available rooms</span><span class="stat-icon green">✓</span></div><strong>{{ stats.available }}</strong><small>Ready for allocation</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Faculty members</span><span class="stat-icon blue">♙</span></div><strong>{{ stats.faculty }}</strong><small>Registered accounts</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Students</span><span class="stat-icon orange">♧</span></div><strong>{{ stats.students }}</strong><small>Registered accounts</small></div>
+</div>
+{% else %}
+<div class="welcome-banner">
+    <div><div class="eyebrow">YOUR CAMPUS WORKSPACE</div><h2>Everything you need,<br>in one place.</h2><p>Explore campus resources and stay connected with university activities.</p></div>
+    <div class="banner-orbit"><span>✦</span><i></i><b></b></div>
+</div>
+<div class="stat-grid compact-stats">
+    <div class="stat-card"><div class="stat-top"><span>Total classrooms</span><span class="stat-icon purple">▤</span></div><strong>{{ stats.classrooms }}</strong><small>Campus spaces</small></div>
+    <div class="stat-card"><div class="stat-top"><span>Available rooms</span><span class="stat-icon green">✓</span></div><strong>{{ stats.available }}</strong><small>Currently available</small></div>
+</div>
+{% endif %}
+
+<div class="section-heading"><div><h2>Campus resources</h2><p class="muted">A quick look at registered learning spaces.</p></div>
+{% if session.get('role') == 'admin' %}<a class="text-link" href="{{ url_for('classrooms') }}">Manage classrooms →</a>{% endif %}</div>
+<div class="content-card table-card">
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>ROOM</th><th>BUILDING</th><th>CAPACITY</th><th>TYPE</th><th>STATUS</th></tr></thead>
+        <tbody>
+        {% for room in rooms %}
+        <tr><td><strong>{{ room.room_name }}</strong></td><td>{{ room.building }}</td><td>{{ room.capacity }} seats</td><td>{{ room.room_type }}</td>
+            <td><span class="pill {% if room.status == 'Available' %}pill-green{% else %}pill-orange{% endif %}">{{ room.status }}</span></td></tr>
+        {% else %}
+        <tr><td colspan="5" class="empty-state">No classrooms have been added yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+<div class="bottom-grid">
+    <div class="content-card mini-card">
+        <div class="card-heading"><div><h3>Campus activity</h3><p class="muted">Latest system records</p></div><span class="stat-icon blue">◷</span></div>
+        {% for item in incidents %}
+        <div class="activity-row"><span class="activity-mark">•</span><div><strong>{{ item.title }}</strong><small>{{ item.location }} · {{ item.status }}</small></div></div>
+        {% else %}
+        <p class="muted">No recent activity.</p>
+        {% endfor %}
+    </div>
+    <div class="insight-card">
+        <div class="eyebrow">COMING NEXT</div>
+        <h3>Intelligence<br>is taking shape.</h3>
+        <p>AI scheduling, smart navigation and energy intelligence will be integrated in upcoming phases.</p>
+        <span class="insight-symbol">✳</span>
+    </div>
+</div>
+{% endblock %}

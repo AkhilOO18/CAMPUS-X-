@@ -1,0 +1,224 @@
+
+{% extends "base.html" %}
+{% block title %}AI Timetable{% endblock %}
+{% block breadcrumb %}AI Timetable{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+  <div>
+    <div class="eyebrow dark-eyebrow">INTELLIGENT SCHEDULING</div>
+    <h1>AI timetable generator</h1>
+    <p class="muted">
+      Intelligent academic scheduling using CSP, backtracking
+      and the Minimum Remaining Values heuristic.
+    </p>
+  </div>
+  <div class="date-chip">✦ AI Powered Scheduling</div>
+</div>
+
+<!-- GENERATOR PANEL -->
+
+<div class="content-card" style="padding:24px;margin-bottom:22px">
+  <div class="section-heading">
+    <div>
+      <h2>Generate a new timetable</h2>
+      <p class="muted">
+        Automatically assign subjects, faculty, classrooms and
+        time slots while respecting scheduling constraints.
+      </p>
+    </div>
+  </div>
+
+  {% if current_role == "admin" %}
+  <form method="POST"
+        onsubmit="return confirm('Generate a new timetable? This will replace the currently saved timetable.')">
+
+    <button class="btn btn-primary" type="submit">
+      ✦ Generate AI timetable
+    </button>
+  </form>
+  {% else %}
+  <p class="muted">
+    Only administrators can generate a new timetable.
+  </p>
+  {% endif %}
+
+  <p class="muted" style="margin-top:14px;font-size:12px">
+    Scheduling period: Monday–Friday · 6 available periods per day.
+  </p>
+</div>
+
+<!-- AI STATISTICS -->
+
+{% if stats %}
+
+<div class="stat-grid"
+     style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:22px">
+
+  <div class="stat-card">
+    <div class="stat-top">CLASSES SCHEDULED</div>
+    <strong>{{ stats.tasks }}</strong>
+    <small>Successful assignments</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">SEARCH STEPS</div>
+    <strong>{{ stats.assignments_tested }}</strong>
+    <small>Candidate assignments examined</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">BACKTRACKS</div>
+    <strong>{{ stats.backtracks }}</strong>
+    <small>Reversed assignments</small>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-top">SCHEDULE STATUS</div>
+    <strong style="font-size:22px;color:#159568">Valid</strong>
+    <small>All tasks successfully assigned</small>
+  </div>
+
+</div>
+
+{% endif %}
+
+<!-- WEEKLY DISTRIBUTION -->
+
+<div class="content-card" style="padding:22px;margin-bottom:22px">
+
+  <div class="card-heading">
+    <div>
+      <h3>Weekly distribution</h3>
+      <p class="muted">Classes scheduled across the academic week</p>
+    </div>
+  </div>
+
+  {% set days = [
+    "Monday", "Tuesday", "Wednesday",
+    "Thursday", "Friday"
+  ] %}
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px">
+
+    {% for day in days %}
+
+      {% set day_entries = entries|selectattr("day", "equalto", day)|list %}
+
+      <div style="padding:16px;border:1px solid var(--border-color, #e5e7eb);border-radius:12px">
+
+        <div style="font-weight:600;margin-bottom:8px">
+          {{ day }}
+        </div>
+
+        <div style="font-size:26px;font-weight:700">
+          {{ day_entries|length }}
+        </div>
+
+        <small class="muted">Classes</small>
+
+      </div>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+<!-- WEEKLY TIMETABLE -->
+
+<div class="card-heading" style="margin-bottom:16px">
+  <div>
+    <h2>Saved weekly timetable</h2>
+    <p class="muted">
+      Current schedule retrieved from the campus database
+    </p>
+  </div>
+  <span class="date-chip">{{ entries|length }} classes</span>
+</div>
+
+{% for day in days %}
+
+  {% set day_entries = entries|selectattr("day", "equalto", day)|list %}
+
+  <div class="content-card" style="margin-bottom:18px">
+
+    <div class="card-heading table-title">
+      <div>
+        <h3>{{ day }}</h3>
+        <p class="muted">Academic schedule</p>
+      </div>
+
+      <span class="date-chip">
+        {{ day_entries|length }} classes
+      </span>
+    </div>
+
+    {% if day_entries %}
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>TIME</th>
+            <th>SUBJECT</th>
+            <th>BATCH</th>
+            <th>FACULTY</th>
+            <th>CLASSROOM</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in day_entries %}
+          <tr>
+
+            <td>
+              <strong>{{ item.time_slot }}</strong>
+            </td>
+
+            <td>
+              <strong>{{ item.subject_name }}</strong>
+              <small class="cell-sub">
+                {{ item.subject_code }}
+              </small>
+            </td>
+
+            <td>{{ item.batch_name }}</td>
+
+            <td>{{ item.faculty_name }}</td>
+
+            <td>
+              {{ item.room_name }}
+              <small class="cell-sub">
+                {{ item.building }}
+              </small>
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+
+    <div class="empty-state" style="padding:22px">
+      <p>No classes scheduled for {{ day }}.</p>
+    </div>
+
+    {% endif %}
+
+  </div>
+
+{% endfor %}
+
+<!-- FOOTER -->
+
+<div style="text-align:center;padding:16px" class="muted">
+  CAMPUS-X · Intelligent Campus Management System
+  <br>
+  AI-enabled campus prototype
+</div>
+
+{% endblock %}

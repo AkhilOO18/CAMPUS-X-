@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CAMPUS-X{% endblock %} | Smart Campus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+{% if session.get('user_id') %}
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="{{ url_for('dashboard') }}">
+            <span class="brand-mark">CX</span>
+            <span><strong>CAMPUS-X</strong><small>SMART UNIVERSITY</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+            <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+                <span>▦</span> Overview
+            </a>
+            {% if session.get('role') == 'admin' %}
+            <a href="{{ url_for('classrooms') }}" class="{% if request.endpoint == 'classrooms' %}active{% endif %}">
+                <span>▤</span> Classroom Management
+            </a>
+            {% endif %}
+            <a href="{{ url_for('timetable') }}" class="{% if request.endpoint == 'timetable' %}active{% endif %}">
+                <span>◷</span> AI Timetable
+            </a>
+            <a href="{{ url_for('profile') }}" class="{% if request.endpoint == 'profile' %}active{% endif %}">
+                <span>◉</span> My Profile
+            </a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="system-status"><span class="status-dot"></span><span><b>System online</b><small>Local development mode</small></span></div>
+            <a class="logout-link" href="{{ url_for('logout') }}">↗ &nbsp; Sign out</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <button class="menu-button" onclick="toggleSidebar()" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">CAMPUS-X <span>/</span> {% block breadcrumb %}Overview{% endblock %}</div>
+            <div class="top-user">
+                <div class="top-user-copy"><strong>{{ session.get('name') }}</strong><small>{{ session.get('role')|title }}</small></div>
+                <div class="avatar">{{ session.get('name', 'U')[0]|upper }}</div>
+            </div>
+        </header>
+        <section class="page-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </section>
+        <footer class="footer">CAMPUS-X <span>•</span> Intelligent Campus Management System <span>•</span> AI-enabled campus prototype</footer>
+    </main>
+</div>
+{% else %}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="login-flashes">
+            {% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+    {% block public_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

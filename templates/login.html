@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block public_content %}
+<div class="login-page">
+    <div class="login-visual">
+        <div class="login-brand"><span class="brand-mark">CX</span><strong>CAMPUS-X</strong></div>
+        <div class="visual-content">
+            <div class="eyebrow"><span class="status-dot"></span> INTELLIGENT CAMPUS PLATFORM</div>
+            <h1>A smarter way<br>to run your <em>campus.</em></h1>
+            <p>One connected platform for campus operations, intelligent scheduling and better decisions.</p>
+            <div class="visual-stats">
+                <div><strong>01</strong><span>Connected campus</span></div>
+                <div><strong>AI</strong><span>Decision support</span></div>
+                <div><strong>24/7</strong><span>Campus insights</span></div>
+            </div>
+        </div>
+        <div class="visual-footer">DESIGNED FOR THE UNIVERSITY OF TOMORROW</div>
+    </div>
+    <div class="login-panel">
+        <div class="login-form-wrap">
+            <div class="mobile-brand"><span class="brand-mark">CX</span><strong>CAMPUS-X</strong></div>
+            <div class="eyebrow dark-eyebrow">WELCOME BACK</div>
+            <h2>Sign in to your<br>workspace</h2>
+            <p class="muted">Enter your credentials to access your campus dashboard.</p>
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" placeholder="you@university.edu" required autocomplete="username">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password">
+                <button class="btn btn-primary btn-full" type="submit">Sign in <span>→</span></button>
+            </form>
+            <div class="demo-box">
+                <strong>Demo access</strong>
+                <p>Admin: admin@campusx.local / Admin@123</p>
+                <p>Faculty: faculty@campusx.local / Faculty@123</p>
+                <p>Student: student@campusx.local / Student@123</p>
+            </div>
+            <div class="login-note">Local academic prototype · CAMPUS-X</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

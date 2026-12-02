@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Classroom Management{% endblock %}
+{% block breadcrumb %}Classroom Management{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div><div class="eyebrow dark-eyebrow">RESOURCE CONTROL</div><h1>Classroom management</h1><p class="muted">Add, review and maintain campus learning spaces.</p></div>
+    <div class="date-chip">▤ &nbsp; {{ rooms|length }} registered spaces</div>
+</div>
+<div class="management-grid">
+    <div class="content-card form-card">
+        <div class="card-heading"><div><h3>Add a classroom</h3><p class="muted">Register a new campus space.</p></div><span class="stat-icon purple">＋</span></div>
+        <form method="POST" class="stack-form">
+            <label for="room_name">Room name</label><input id="room_name" name="room_name" placeholder="e.g. Room 301" required>
+            <label for="building">Building</label><input id="building" name="building" placeholder="e.g. Block A" required>
+            <label for="capacity">Seating capacity</label><input id="capacity" name="capacity" type="number" min="1" placeholder="e.g. 60" required>
+            <label for="room_type">Room type</label><select id="room_type" name="room_type"><option>Classroom</option><option>Laboratory</option><option>Seminar Hall</option></select>
+            <label for="status">Current status</label><select id="status" name="status"><option>Available</option><option>Maintenance</option></select>
+            <button class="btn btn-primary btn-full" type="submit">＋ Add classroom</button>
+        </form>
+    </div>
+    <div class="content-card table-card">
+        <div class="card-heading table-title"><div><h3>Registered spaces</h3><p class="muted">Campus classroom directory</p></div></div>
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>ROOM</th><th>CAPACITY</th><th>STATUS</th><th>ACTION</th></tr></thead>
+            <tbody>
+            {% for room in rooms %}
+            <tr>
+                <td><strong>{{ room.room_name }}</strong><small class="cell-sub">{{ room.building }} · {{ room.room_type }}</small></td>
+                <td>{{ room.capacity }}</td>
+                <td><span class="pill {% if room.status == 'Available' %}pill-green{% else %}pill-orange{% endif %}">{{ room.status }}</span></td>
+                <td><form method="POST" action="{{ url_for('delete_classroom', room_id=room.room_id) }}" onsubmit="return confirm('Delete this classroom?')"><button class="btn-delete" type="submit" title="Delete classroom">×</button></form></td>
+            </tr>
+            {% else %}<tr><td colspan="4" class="empty-state">No classrooms found.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

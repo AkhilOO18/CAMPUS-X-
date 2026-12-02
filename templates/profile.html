@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block breadcrumb %}My Profile{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow dark-eyebrow">ACCOUNT</div><h1>My profile</h1><p class="muted">Your CAMPUS-X account information.</p></div></div>
+<div class="content-card profile-card">
+    <div class="profile-avatar">{{ user.name[0]|upper }}</div>
+    <h2>{{ user.name }}</h2><span class="pill pill-blue">{{ user.role|title }}</span>
+    <div class="profile-details">
+        <div><small>EMAIL ADDRESS</small><strong>{{ user.email }}</strong></div>
+        <div><small>DEPARTMENT</small><strong>{{ user.department or 'Not specified' }}</strong></div>
+        <div><small>ACCOUNT CREATED</small><strong>{{ user.created_at }}</strong></div>
+    </div>
+</div>
+{% endblock %}
